@@ -95,8 +95,9 @@ The Euler method updates the state using
 \mathbf{y}_n
 +
 \Delta t\,f(\mathbf{y}_n)
-It is simple and computationally inexpensive, but its accuracy is limited for long-term orbital integration.
 ```
+It is simple and computationally inexpensive, but its accuracy is limited for long-term orbital integration.
+
 ---
 
 ### RK2
