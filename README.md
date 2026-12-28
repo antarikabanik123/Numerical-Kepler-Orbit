@@ -96,7 +96,7 @@ The Euler method updates the state using
 +
 \Delta t\,f(\mathbf{y}_n)
 It is simple and computationally inexpensive, but its accuracy is limited for long-term orbital integration.
-
+```
 ---
 
 ### RK2
@@ -105,16 +105,14 @@ The second-order Runge–Kutta method used in this project evaluates the derivat
 
 The intermediate state is
 
-$$
-\boxed{
+```math
 \mathbf{y}_{\mathrm{mid}}
 =
 \mathbf{y}_n
 +
 \frac{\Delta t}{2}
 f(\mathbf{y}_n)
-}
-$$
+
 
 The next state is then calculated as
 
@@ -127,7 +125,7 @@ $$
 \Delta t\,f(\mathbf{y}_{\mathrm{mid}})
 }
 $$
-
+```
 ---
 
 ### RK4
@@ -136,6 +134,7 @@ The fourth-order Runge–Kutta method evaluates the derivative at four points.
 
 The first evaluation is
 
+```math
 $$
 \boxed{
 k_1=f(\mathbf{y}_n)
@@ -153,7 +152,7 @@ f\left(
 \right)
 }
 $$
-
+```
 The third evaluation is
 
 $$
