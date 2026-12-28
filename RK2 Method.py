@@ -38,7 +38,7 @@ state1_rk2 = rk2_step(state0, dt)
 print(state1_rk2)
 
 dt = 86400
-n_steps = 365
+n_steps = 366
 
 state = state0.copy()
 
