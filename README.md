@@ -74,26 +74,73 @@ $$
 
 ### Euler Method
 
-The Euler method updates the state according to
+The Euler method updates the state using
 
 $$
 \mathbf{y}_{n+1}
 =
-\mathbf{y}_n+\Delta t\,f(\mathbf{y}_n)
+\mathbf{y}_n
++
+\Delta t\,f(\mathbf{y}_n)
 $$
 
 It is simple and computationally inexpensive, but its accuracy is limited for long-term orbital integration.
 
 ### RK2
 
-The second-order Runge–Kutta method uses an intermediate state to improve the estimate of the derivative.
+The second-order Runge–Kutta method used in this project evaluates the derivative at the beginning of the step and at an intermediate point.
+
+The intermediate state is
+
+$$
+\mathbf{y}_{\mathrm{mid}}
+=
+\mathbf{y}_n
++
+\frac{\Delta t}{2}
+f(\mathbf{y}_n)
+$$
+
+The next state is then calculated as
+
+$$
+\mathbf{y}_{n+1}
+=
+\mathbf{y}_n
++
+\Delta t\,f(\mathbf{y}_{\mathrm{mid}})
+$$
 
 ### RK4
 
-The fourth-order Runge–Kutta method evaluates the derivative at four intermediate points:
+The fourth-order Runge–Kutta method evaluates the derivative at four points:
 
 $$
-k_1,\quad k_2,\quad k_3,\quad k_4
+k_1=f(\mathbf{y}_n)
+$$
+
+$$
+k_2
+=
+f\left(
+\mathbf{y}_n+\frac{\Delta t}{2}k_1
+\right)
+$$
+
+$$
+k_3
+=
+f\left(
+\mathbf{y}_n+\frac{\Delta t}{2}k_2
+\right)
+$$
+
+$$
+k_4
+=
+f\left(
+\mathbf{y}_n+\Delta t\,k_3
+\right)
 $$
 
 The state is updated using
@@ -101,12 +148,13 @@ The state is updated using
 $$
 \mathbf{y}_{n+1}
 =
-\mathbf{y}_n+
+\mathbf{y}_n
++
 \frac{\Delta t}{6}
-\left(k_1+2k_2+2k_3+k_4\right)
+\left(
+k_1+2k_2+2k_3+k_4
+\right)
 $$
-
----
 
 ## Conservation Analysis
 
