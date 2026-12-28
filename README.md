@@ -85,22 +85,16 @@ $$
 ---
 
 ## Numerical Methods
-
 ### Euler Method
 
 The Euler method updates the state using
 
-
-$$
-\boxed{
+```math
 \mathbf{y}_{n+1}
 =
 \mathbf{y}_n
 +
 \Delta t\,f(\mathbf{y}_n)
-}
-$$
-
 It is simple and computationally inexpensive, but its accuracy is limited for long-term orbital integration.
 
 ---
