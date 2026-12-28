@@ -1,0 +1,32 @@
+Results of Euler method
+
+[ 0.00000000e+00  2.97888993e+04 -5.93167462e-03 -0.00000000e+00]
+[1.49600000e+11 0.00000000e+00 0.00000000e+00 2.97888993e+04]
+[ 1.49600000e+11  2.57376090e+09 -5.12496687e+02  2.97888993e+04]
+Final Euler energy error = 15.302092522778999 %
+Final Euler angular momentum error = 8.634257619038362 %
+
+Results of RK2 method
+
+[ 0.00000000e+00  2.97888993e+04 -5.93167462e-03 -0.00000000e+00]
+[ 1.49577860e+11  2.57376090e+09 -5.12439807e+02  2.97844912e+04]
+Final RK2 energy error = 0.0003992429814631161 %
+Final RK2 angular momentum error = 0.00019962208340560273 %
+
+Results of RK4 method
+
+[ 0.00000000e+00  2.97888993e+04 -5.93167462e-03 -0.00000000e+00]
+[ 1.49577861e+11  2.57363393e+09 -5.12471406e+02  2.97844909e+04]
+Final RK4 energy error = -2.629290743758428e-08 %
+Final RK4 angular momentum error = -1.3146428904448855e-08 %
+
+
+Results of Convergence and time period
+
+Timestep (days): [1.    0.5   0.25  0.125]
+Energy error (%): [2.62208616e-08 8.20527431e-10 2.52019427e-11 8.73201641e-13]
+Observed convergence orders:
+[4.99801972 5.02494471 4.8510763 ]
+Theoretical orbital period = 31554187.747615103 seconds
+Theoretical orbital period = 365.21050633813775 days
+Theoretical orbital period = 0.9998918722467838 years
