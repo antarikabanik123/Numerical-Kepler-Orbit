@@ -113,19 +113,17 @@ The intermediate state is
 +
 \frac{\Delta t}{2}
 f(\mathbf{y}_n)
-
+```
 
 The next state is then calculated as
 
-$$
-\boxed{
+
+```math
 \mathbf{y}_{n+1}
 =
 \mathbf{y}_n
 +
 \Delta t\,f(\mathbf{y}_{\mathrm{mid}})
-}
-$$
 ```
 ---
 
@@ -136,14 +134,12 @@ The fourth-order Runge–Kutta method evaluates the derivative at four points.
 The first evaluation is
 
 ```math
-$$
-\boxed{
+
 k_1=f(\mathbf{y}_n)
-}
-$$
 
+```
 The second evaluation is
-
+```math
 $$
 \boxed{
 k_2=
@@ -155,7 +151,7 @@ f\left(
 $$
 ```
 The third evaluation is
-
+```math
 $$
 \boxed{
 k_3=
@@ -165,9 +161,9 @@ f\left(
 \right)
 }
 $$
-
+```
 The fourth evaluation is
-
+```math
 $$
 \boxed{
 k_4=
@@ -177,9 +173,9 @@ f\left(
 \right)
 }
 $$
-
+```
 The final state is updated using
-
+```math
 $$
 \boxed{
 \mathbf{y}_{n+1}
@@ -192,7 +188,7 @@ k_1+2k_2+2k_3+k_4
 \right)
 }
 $$
-
+```
 ---
 
 ## Conservation Analysis
@@ -205,7 +201,7 @@ Two physical quantities were monitored during the simulation:
 ### Specific Energy
 
 The specific orbital energy is
-
+```math
 $$
 \boxed{
 \epsilon
@@ -218,11 +214,11 @@ v_x^2+v_y^2
 \frac{GM}{r}
 }
 $$
-
+```
 For an ideal numerical solution, the energy should remain constant.
 
 The relative energy error was calculated using
-
+```math
 $$
 \boxed{
 \text{Energy Error}
@@ -235,7 +231,7 @@ $$
 \times100
 }
 $$
-
+```
 where $\epsilon_0$ is the initial specific orbital energy.
 
 ---
@@ -251,7 +247,7 @@ L_z=xv_y-yv_x
 $$
 
 The relative angular-momentum error was calculated using
-
+```math
 $$
 \boxed{
 \text{Angular Momentum Error}
@@ -264,7 +260,7 @@ L_z-L_{z,0}
 \times100
 }
 $$
-
+```
 where $L_{z,0}$ is the initial angular momentum.
 
 ---
