@@ -24,49 +24,49 @@ The main objectives are to:
 
 The gravitational acceleration is given by
 
-\[
-\vec{a}=-\frac{GM}{r^3}\vec{r},
-\]
+$$
+\vec{a}=-\frac{GM}{r^3}\vec{r}
+$$
 
 where
 
-\[
+$$
 r=\sqrt{x^2+y^2}.
-\]
+$$
 
 The equations of motion are therefore
 
-\[
-\ddot{x}=-\frac{GMx}{r^3},
-\]
+$$
+\ddot{x}=-\frac{GMx}{r^3}
+$$
 
-\[
-\ddot{y}=-\frac{GMy}{r^3}.
-\]
+$$
+\ddot{y}=-\frac{GMy}{r^3}
+$$
 
 The simulation uses:
 
-- Solar mass: \(M_\odot = 1.989\times10^{30}\) kg
-- Initial orbital radius: \(r_0 = 1.496\times10^{11}\) m
-- Gravitational constant: \(G = 6.6743\times10^{-11}\) SI
+- Solar mass: $M_\odot = 1.989\times10^{30}\ \mathrm{kg}$
+- Initial orbital radius: $r_0 = 1.496\times10^{11}\ \mathrm{m}$
+- Gravitational constant: $G = 6.6743\times10^{-11}\ \mathrm{m^3\,kg^{-1}\,s^{-2}}$
 
 For the initial circular orbit,
 
-\[
+$$
 v_0=\sqrt{\frac{GM_\odot}{r_0}}
-\]
+$$
 
 giving
 
-\[
-v_0\approx 2.98\times10^4\ {\rm m/s}
-\]
+$$
+v_0\approx2.98\times10^4\ \mathrm{m\,s^{-1}}
+$$
 
 or approximately
 
-\[
-29.8\ {\rm km/s}.
-\]
+$$
+v_0\approx29.8\ \mathrm{km\,s^{-1}}.
+$$
 
 ---
 
@@ -76,11 +76,11 @@ or approximately
 
 The Euler method updates the state according to
 
-\[
+$$
 \mathbf{y}_{n+1}
 =
-\mathbf{y}_n+\Delta t\,f(\mathbf{y}_n).
-\]
+\mathbf{y}_n+\Delta t\,f(\mathbf{y}_n)
+$$
 
 It is simple and computationally inexpensive, but its accuracy is limited for long-term orbital integration.
 
@@ -92,19 +92,19 @@ The second-order Runge–Kutta method uses an intermediate state to improve the 
 
 The fourth-order Runge–Kutta method evaluates the derivative at four intermediate points:
 
-\[
-k_1,\quad k_2,\quad k_3,\quad k_4.
-\]
+$$
+k_1,\quad k_2,\quad k_3,\quad k_4
+$$
 
 The state is updated using
 
-\[
+$$
 \mathbf{y}_{n+1}
 =
 \mathbf{y}_n+
 \frac{\Delta t}{6}
-(k_1+2k_2+2k_3+k_4).
-\]
+\left(k_1+2k_2+2k_3+k_4\right)
+$$
 
 ---
 
@@ -116,24 +116,27 @@ Two physical quantities were monitored during the simulation.
 
 The specific orbital energy is
 
-\[
+$$
 \epsilon=
-\frac{1}{2}(v_x^2+v_y^2)-\frac{GM}{r}.
-\]
+\frac{1}{2}(v_x^2+v_y^2)-\frac{GM}{r}
+$$
 
 The relative energy error was calculated using
 
-\[
-\frac{\epsilon-\epsilon_0}{|\epsilon_0|}\times100.
-\]
+$$
+\text{Energy Error}
+=
+\frac{\epsilon-\epsilon_0}{|\epsilon_0|}
+\times100
+$$
 
 ### Angular Momentum
 
 For planar motion,
 
-\[
-L_z=xv_y-yv_x.
-\]
+$$
+L_z=xv_y-yv_x
+$$
 
 The relative change in angular momentum was also used to assess numerical accuracy.
 
@@ -146,8 +149,8 @@ The final errors obtained for the one-year orbital simulation are:
 | Method | Energy Error | Angular Momentum Error |
 |---|---:|---:|
 | Euler | 15.3021% | 8.6343% |
-| RK2 | \(3.9815\times10^{-4}\)% | \(1.9907\times10^{-4}\)% |
-| RK4 | \(2.6293\times10^{-8}\)% | \(1.3146\times10^{-8}\)% |
+| RK2 | $3.9815\times10^{-4}\%$ | $1.9907\times10^{-4}\%$ |
+| RK4 | $2.6293\times10^{-8}\%$ | $1.3146\times10^{-8}\%$ |
 
 The results show a substantial improvement in accuracy when moving from Euler to RK2 and then to RK4.
 
@@ -157,30 +160,30 @@ The Euler method shows noticeable numerical drift, while RK2 and especially RK4 
 
 ## Timestep Convergence Study
 
-A separate convergence study was performed using RK4 with timesteps of:
+A separate convergence study was performed using RK4 with timesteps of
 
-\[
-1,\quad0.5,\quad0.25,\quad0.125\ {\rm days}.
-\]
+$$
+1,\quad0.5,\quad0.25,\quad0.125\ \mathrm{days}.
+$$
 
 The corresponding final energy errors were:
 
 | Timestep (days) | Energy Error (%) |
 |---:|---:|
-| 1.000 | \(2.62\times10^{-8}\) |
-| 0.500 | \(2.05\times10^{-11}\) |
-| 0.250 | \(2.52\times10^{-11}\) |
-| 0.125 | \(8.73\times10^{-13}\) |
+| 1.000 | $2.62\times10^{-8}$ |
+| 0.500 | $2.05\times10^{-11}$ |
+| 0.250 | $2.52\times10^{-11}$ |
+| 0.125 | $8.73\times10^{-13}$ |
 
 The error decreases strongly as the timestep is reduced.
 
-The measured convergence orders between successive timestep values were approximately:
+The measured convergence orders between successive timestep values were approximately
 
-\[
-4.998,\quad5.025,\quad4.851.
-\]
+$$
+4.998,\quad5.025,\quad4.851
+$$
 
-These values show high-order convergence consistent with the expected behavior of RK4 for this numerical experiment. At very small error levels, floating-point round-off can affect the measured convergence order.
+These values show high-order convergence consistent with the expected behavior of the RK4 method for this numerical experiment. At very small error levels, floating-point round-off can affect the measured convergence order.
 
 ---
 
@@ -265,7 +268,7 @@ It does not include:
 - Non-spherical gravitational fields
 - Observational uncertainties
 
-The primary purpose of this project is to study numerical integration and orbital dynamics.
+The primary purpose of the project is to study numerical integration and orbital dynamics.
 
 ---
 
